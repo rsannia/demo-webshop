@@ -1,10 +1,16 @@
+const CURRENCY = "€";
+
 const PRODUCTS = {
-  apple: { name: "Apple", emoji: "🍏" },
-  banana: { name: "Banana", emoji: "🍌" },
-  strawberry: { name: "Strawberry", emoji: "🍓" },
-  lemon: { name: "Lemon", emoji: "🍋" },
+  apple: { name: "Apple", emoji: "🍏", price: 1.25 },
+  banana: { name: "Banana", emoji: "🍌", price: 0.85 },
+  strawberry: { name: "Strawberry", emoji: "🍓", price: 1.75 },
+  lemon: { name: "Lemon", emoji: "🍋", price: 0.95 },
+  pineapple: { name: "Pineapple", emoji: "🍍", price: 2.5 },
 };
 
+function formatPrice(amount) {
+  return `${CURRENCY}${amount.toFixed(2)}`;
+}
 
 function getBasket() {
   try {
@@ -60,13 +66,20 @@ function renderBasket() {
       counts[product] += 1;
     }
   });
+  let total = 0;
   order.forEach((product) => {
     const item = PRODUCTS[product];
     const qty = counts[product];
+    const itemTotal = item.price * qty;
+    total += itemTotal;
     const li = document.createElement("li");
-    li.innerHTML = `<span class='basket-emoji'>${item.emoji}</span> <span>${qty}x ${item.name}</span>`;
+    li.innerHTML = `<span class='basket-emoji'>${item.emoji}</span> <span>${qty}x ${item.name} @ ${formatPrice(item.price)} = ${formatPrice(itemTotal)}</span>`;
     basketList.appendChild(li);
   });
+  const totalLi = document.createElement("li");
+  totalLi.className = "basket-total";
+  totalLi.textContent = `Total: ${formatPrice(total)}`;
+  basketList.appendChild(totalLi);
   if (cartButtonsRow) cartButtonsRow.style.display = "flex";
 }
 
